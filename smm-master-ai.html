@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMM MASTER AI</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,500,700&f[]=general-sans@400,500,600,700&display=swap">
+<style>
+:root{
+  --ink:#14131f;
+  --ink-2:#1c1b2b;
+  --ink-3:#242236;
+  --paper:#eef0f8;
+  --paper-2:#ffffff;
+  --coral:#ff5470;
+  --coral-dim:#ff547022;
+  --violet:#6c5ce7;
+  --violet-dim:#6c5ce722;
+  --mint:#22d3a6;
+  --mint-dim:#22d3a622;
+  --text:#1a1930;
+  --muted:#8a8aa3;
+  --line:#dcdfef;
+  --font-display:'Clash Display',sans-serif;
+  --font-body:'General Sans',sans-serif;
+  --font-mono:'SF Mono',Consolas,monospace;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:#c9cce4;border-radius:8px;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,textarea,select{font-family:inherit;color:inherit;}
+a{color:inherit;}
+.app{display:flex;min-height:100vh;}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:248px;flex-shrink:0;background:var(--ink);color:#fff;
+  display:flex;flex-direction:column;padding:22px 14px;
+  position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 10px 22px 10px;}
+.brand .mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--coral),var(--violet));
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;
+}
+.brand .txt{line-height:1.15;}
+.brand .txt b{font-family:var(--font-display);font-size:15px;letter-spacing:.2px;display:block;}
+.brand .txt span{font-size:10.5px;color:#9391b0;}
+.navlist{display:flex;flex-direction:column;gap:2px;margin-top:6px;flex:1;overflow-y:auto;}
+.navitem{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;
+  font-size:14px;color:#c4c2dc;transition:background .15s,color .15s;text-align:left;width:100%;
+}
+.navitem:hover{background:#ffffff0d;color:#fff;}
+.navitem.active{background:linear-gradient(135deg,var(--coral),var(--violet));color:#fff;font-weight:600;}
+.navitem .em{font-size:16px;width:20px;text-align:center;}
+.side-foot{border-top:1px solid #ffffff14;padding-top:14px;margin-top:10px;}
+.streakbox{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:#ffffff0d;}
+.streakbox .n{font-family:var(--font-display);font-size:17px;}
+.streakbox .l{font-size:10.5px;color:#9391b0;}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 34px;border-bottom:1px solid var(--line);background:var(--paper-2);
+  position:sticky;top:0;z-index:5;
+}
+.topbar h1{font-family:var(--font-display);font-size:22px;font-weight:600;}
+.topbar .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.hstack{display:flex;align-items:center;gap:12px;}
+.pill{
+  display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:100px;
+  background:var(--paper);font-size:13px;font-weight:600;border:1px solid var(--line);
+}
+.pill.xp{color:var(--violet);}
+.pill.coin{color:#c98a00;}
+.avatar-btn{
+  width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--coral),var(--violet));
+  display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;
+}
+
+.viewport{padding:30px 34px 70px 34px;flex:1;}
+.view{display:none;animation:fadein .25s ease;}
+.view.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ---------- GENERIC ---------- */
+.grid{display:grid;gap:18px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:repeat(2,1fr);}}
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;
+}
+.card h3{font-family:var(--font-display);font-weight:600;font-size:16px;margin-bottom:4px;}
+.card .desc{font-size:12.5px;color:var(--muted);line-height:1.5;}
+.eyebrow{
+  font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--violet);font-weight:700;margin-bottom:8px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:100px;
+  background:var(--ink);color:#fff;font-weight:600;font-size:13.5px;transition:transform .12s,opacity .12s;
+}
+.btn:hover{opacity:.88;}
+.btn:active{transform:scale(.97);}
+.btn.accent{background:linear-gradient(135deg,var(--coral),var(--violet));}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);}
+.btn.sm{padding:8px 14px;font-size:12.5px;}
+.btn:disabled{opacity:.5;cursor:default;}
+.tag{
+  display:inline-flex;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;
+  background:var(--violet-dim);color:var(--violet);
+}
+.tag.mint{background:var(--mint-dim);color:#0f9c78;}
+.tag.coral{background:var(--coral-dim);color:var(--coral);}
+
+/* ring */
+.ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.ring-wrap .center{position:absolute;font-family:var(--font-display);font-weight:600;}
+
+/* progress bar */
+.barline{height:8px;border-radius:6px;background:var(--paper);overflow:hidden;}
+.barline i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--violet),var(--coral));}
+
+/* ---------- DASHBOARD ---------- */
+.hero-dash{
+  background:var(--ink);color:#fff;border-radius:22px;padding:32px 34px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;overflow:hidden;position:relative;
+}
+.hero-dash::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,var(--coral) 0%,transparent 70%);opacity:.5;
+}
+.hero-dash h2{font-family:var(--font-display);font-size:26px;font-weight:600;max-width:480px;position:relative;z-index:1;}
+.hero-dash p{color:#b8b6d0;font-size:13.5px;margin-top:8px;max-width:440px;position:relative;z-index:1;}
+.hero-dash .actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;}
+
+.skillbar{display:flex;align-items:center;gap:12px;padding:9px 0;}
+.skillbar .lab{width:110px;font-size:12.5px;font-weight:600;flex-shrink:0;}
+.skillbar .barline{flex:1;}
+.skillbar .pct{width:38px;text-align:right;font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+
+/* ---------- AKADEMIYA ---------- */
+.moduletile{
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--paper-2);
+  cursor:pointer;transition:border-color .15s,transform .15s;position:relative;
+}
+.moduletile:hover{border-color:var(--violet);transform:translateY(-2px);}
+.moduletile .num{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+.moduletile h3{margin-top:6px;}
+.moduletile .cnt{margin-top:12px;font-size:11.5px;color:var(--muted);}
+.moduletile.locked{opacity:.5;cursor:not-allowed;}
+.moduletile.locked:hover{transform:none;border-color:var(--line);}
+
+.lesson-row{
+  display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--paper-2);margin-bottom:8px;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.lesson-row:hover{border-color:var(--violet);background:var(--violet-dim);}
+.lesson-row .lnum{
+  width:30px;height:30px;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;
+}
+.lesson-row.done .lnum{background:var(--mint);color:#fff;}
+.lesson-row .lt{flex:1;font-size:13.5px;font-weight:600;}
+.lesson-row .chev{color:var(--muted);}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:16px;}
+.backlink:hover{color:var(--text);}
+
+/* ---------- LESSON DETAIL ---------- */
+.lesson-hero{
+  border-radius:20px;padding:26px 30px;background:linear-gradient(135deg,var(--violet),var(--coral));color:#fff;margin-bottom:22px;
+}
+.lesson-hero .k{font-size:11.5px;opacity:.85;text-transform:uppercase;letter-spacing:.08em;font-weight:700;}
+.lesson-hero h2{font-family:var(--font-display);font-size:24px;margin-top:6px;}
+.lstep{border-bottom:1px solid var(--line);padding:22px 0;}
+.lstep:last-child{border-bottom:none;}
+.lstep .num{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+  background:var(--ink);color:#fff;font-family:var(--font-mono);font-size:12px;margin-right:10px;
+}
+.lstep h4{font-family:var(--font-display);font-size:16px;display:inline-flex;align-items:center;font-weight:600;}
+.lstep .body{margin-top:12px;font-size:14px;line-height:1.7;color:#3a3852;}
+.lstep .body p{margin-bottom:10px;}
+.examplebox{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;font-size:13.5px;
+}
+textarea.field, input.field{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;background:var(--paper-2);
+}
+textarea.field{min-height:100px;resize:vertical;}
+.field:focus, textarea.field:focus, input.field:focus{outline:2px solid var(--violet);outline-offset:1px;}
+.quizopt{
+  display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:13.5px;
+  transition:border-color .15s,background .15s;
+}
+.quizopt:hover{border-color:var(--violet);}
+.quizopt.correct{border-color:var(--mint);background:var(--mint-dim);font-weight:700;}
+.quizopt.wrong{border-color:var(--coral);background:var(--coral-dim);}
+
+.ai-inline{background:var(--ink-2);color:#fff;border-radius:16px;padding:18px 20px;margin-top:12px;}
+.ai-inline .row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.65;}
+.ai-inline .row .bubble{background:#ffffff10;border-radius:12px;padding:12px 14px;flex:1;white-space:pre-wrap;}
+.ai-inline .em{font-size:18px;}
+
+/* ---------- CHAT (AI Mentor) ---------- */
+.chat-shell{display:flex;flex-direction:column;height:calc(100vh - 210px);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.chat-scroll{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px;}
+.msg{max-width:72%;padding:13px 16px;border-radius:16px;font-size:13.8px;line-height:1.65;white-space:pre-wrap;}
+.msg.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px;}
+.msg.ai{align-self:flex-start;background:var(--paper);border-bottom-left-radius:4px;}
+.msg.ai b{font-family:var(--font-display);}
+.chat-input{display:flex;gap:10px;padding:16px;border-top:1px solid var(--line);}
+.chat-input textarea{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;resize:none;height:48px;}
+.typing{display:flex;gap:4px;align-self:flex-start;padding:14px 16px;}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite;}
+.typing i:nth-child(2){animation-delay:.2s;}
+.typing i:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* ---------- TOOLS ---------- */
+.toolcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper-2);cursor:pointer;transition:border-color .15s,transform .15s;}
+.toolcard:hover{border-color:var(--coral);transform:translateY(-2px);}
+.toolcard .ic{font-size:22px;}
+.toolcard h4{font-family:var(--font-display);font-size:14.5px;margin-top:10px;font-weight:600;}
+.toolcard .desc{font-size:11.5px;margin-top:4px;}
+
+.output-box{background:var(--ink-2);color:#fff;border-radius:16px;padding:20px;margin-top:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.7;min-height:60px;}
+
+/* ---------- MISC ---------- */
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--paper-2);border:1px solid var(--line);border-radius:100px;padding:10px 16px;margin-bottom:20px;}
+.searchbar input{border:none;background:none;flex:1;font-size:13.5px;outline:none;}
+.termcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper-2);}
+.termcard b{font-family:var(--font-display);font-size:14px;color:var(--violet);}
+.termcard p{font-size:12.5px;margin-top:6px;color:#4a4864;line-height:1.55;}
+
+table.rank{width:100%;border-collapse:collapse;}
+table.rank td, table.rank th{padding:13px 16px;text-align:left;font-size:13.5px;}
+table.rank th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);}
+table.rank tr:not(:last-child) td{border-bottom:1px solid var(--line);}
+table.rank tr.me{background:var(--violet-dim);}
+.rankn{width:26px;height:26px;border-radius:8px;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11.5px;font-weight:700;}
+
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:100px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px;}
+label.flabel{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.04em;}
+
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .formgrid{grid-template-columns:1fr;}
+  .viewport{padding:20px;}
+  .topbar{padding:16px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">🚀</div>
+      <div class="txt"><b>SMM MASTER AI</b><span>0 dan Pro darajagacha</span></div>
+    </div>
+    <div class="navlist" id="navlist"></div>
+    <div class="side-foot">
+      <div class="streakbox">
+        <span style="font-size:18px;">🔥</span>
+        <div><div class="n" id="streakN">0</div><div class="l">kunlik seriya</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="sub" id="pageSub">Xush kelibsiz</div>
+      </div>
+      <div class="hstack">
+        <div class="pill xp">✨ <span id="xpTop">0</span> XP</div>
+        <div class="pill coin">🪙 <span id="coinTop">0</span></div>
+        <div class="avatar-btn" id="avatarTop">🎯</div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-dash">
+          <div>
+            <h2 id="heroGreet">Xush kelibsiz, kelajakdagi SMM Master!</h2>
+            <p>Bugun qayerdan davom etamiz? AI ustozingiz sizni kutmoqda — savol bering, vazifa oling yoki keyingi darsni boshlang.</p>
+            <div class="actions">
+              <button class="btn accent" onclick="goContinue()">▶ Davom etish</button>
+              <button class="btn ghost" style="background:#ffffff14;color:#fff;border-color:#ffffff2a;" onclick="showView('ai-mentor')">🤖 AI Ustozga savol berish</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="eyebrow">Daraja</div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="ring-wrap" id="levelRing"></div>
+              <div>
+                <h3 id="levelName">Boshlovchi</h3>
+                <div class="desc" id="levelSub">0 / 100 XP keyingi darajagacha</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Bajarilgan darslar</div>
+            <h3 style="font-size:30px;" id="lessonsDoneN">0</h3>
+            <div class="desc">30 tadan (1-modul: SMM Jamg'armasi)</div>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Reyting o'rni</div>
+            <h3 style="font-size:30px;" id="rankPos">—</h3>
+            <div class="desc">Yetakchilar taxtasida</div>
+          </div>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">📊 Ko'nikmalar progressi</h3>
+            <div id="skillbars"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px;">📝 Keyingi vazifa</h3>
+            <div class="desc" style="margin-bottom:14px;">Instagramdagi 5 ta brendni topib, ularning bio, avatar, eng muhim voqealar, post, g'altak va CTA elementlarini tahlil qiling.</div>
+            <button class="btn sm" onclick="showView('vazifalar')">Vazifani ko'rish →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AKADEMIYA -->
+      <section class="view" id="view-akademiya">
+        <div id="akademiyaRoot"></div>
+      </section>
+
+      <!-- AI MENTOR -->
+      <section class="view" id="view-ai-mentor">
+        <div class="chat-shell">
+          <div class="chat-scroll" id="chatScroll"></div>
+          <div class="chat-input">
+            <textarea id="chatInput" placeholder="Ustozdan biror narsani so'rang, masalan: «CPA ni yana tushuntiring»..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMentorMsg();}"></textarea>
+            <button class="btn accent" onclick="sendMentorMsg()">Yuborish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VAZIFALAR -->
+      <section class="view" id="view-vazifalar">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="eyebrow">1-modul · Uyga vazifa</div>
+          <h3>Raqib brendlarni tahlil qiling</h3>
+          <p class="desc" style="margin-top:8px;">Instagramdagi 5 ta brendni toping. Ularning <b>bio</b>, <b>avatar</b>, <b>eng muhim voqealar</b>, <b>post</b>, <b>g'altak</b> va <b>CTA</b> elementlarini tahlil qiling. Xulosangizni quyidagi maydonga yozing — AI ustoz uni tekshiradi va fikr bildiradi.</p>
+          <textarea class="field" id="hwInput" placeholder="Masalan: 1. @nike — bio qisqa va aniq USP bilan, avatar logotip..." style="margin-top:14px;min-height:140px;"></textarea>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn accent" id="hwBtn" onclick="submitHomework()">🤖 AI tekshiruvi</button>
+            <span class="tag mint" style="align-self:center;">+40 XP</span>
+          </div>
+          <div id="hwResult"></div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section class="view" id="view-portfolio">
+        <div class="grid g3" id="portfolioGrid"></div>
+        <div class="card" id="portfolioEditor" style="margin-top:18px;display:none;"></div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="view" id="view-progress">
+        <div class="grid g2">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Umumiy progress</h3>
+            <div id="progressBars2"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Statistika</h3>
+            <div class="grid g2" style="gap:12px;">
+              <div class="card" style="padding:14px;"><div class="eyebrow">Jami XP</div><h3 id="statXP" style="font-size:24px;">0</h3></div>
+              <div class="card" style="padding:14px;"><div class="eyebrow">Tanga</div><h3 id="statCoin" style="font-size:24px;">0</h3></div>
+              <div class="card" style="padding:14px;"><div class="eyebrow">Darslar</div><h3 id="statLessons" style="font-size:24px;">0/30</h3></div>
+              <div class="card" style="padding:14px;"><div class="eyebrow">Testlar</div><h3 id="statTests" style="font-size:24px;">0</h3></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTLAR -->
+      <section class="view" id="view-testlar">
+        <div class="card">
+          <div class="eyebrow">1-modul · Mini test</div>
+          <h3 style="margin-bottom:16px;">SMM asoslari bo'yicha bilimingizni tekshiring</h3>
+          <div id="quizRoot"></div>
+        </div>
+      </section>
+
+      <!-- LUG'AT -->
+      <section class="view" id="view-lugat">
+        <div class="searchbar">🔍 <input id="lugatSearch" placeholder="Atama qidirish... (masalan: CPA, Reach, Piksel)" oninput="renderLugat()"></div>
+        <div class="grid g3" id="lugatGrid"></div>
+      </section>
+
+      <!-- AI TOOLS -->
+      <section class="view" id="view-ai-tools">
+        <div id="toolsGrid" class="grid g4"></div>
+        <div id="toolPanel" style="margin-top:20px;"></div>
+      </section>
+
+      <!-- REYTING -->
+      <section class="view" id="view-reyting">
+        <div class="card">
+          <h3 style="margin-bottom:16px;">🏆 Yetakchilar taxtasi</h3>
+          <table class="rank" id="rankTable"></table>
+        </div>
+      </section>
+
+      <!-- SOZLAMALAR -->
+      <section class="view" id="view-sozlamalar">
+        <div class="card" style="max-width:480px;">
+          <h3 style="margin-bottom:16px;">Profil</h3>
+          <label class="flabel">Ismingiz</label>
+          <input class="field" id="settingsName" style="margin-bottom:14px;">
+          <label class="flabel">Avatar</label>
+          <div style="display:flex;gap:8px;margin-bottom:18px;" id="avatarPicker"></div>
+          <button class="btn accent" onclick="saveSettings()">Saqlash</button>
+          <hr style="margin:22px 0;border:none;border-top:1px solid var(--line);">
+          <button class="btn ghost" onclick="resetProgress()">Progressni tozalash</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ NAV ============ */
+const NAV = [
+  {id:'dashboard', em:'🏠', label:'Dashboard'},
+  {id:'akademiya', em:'🎓', label:'Akademiya'},
+  {id:'ai-mentor', em:'🤖', label:'AI Mentor'},
+  {id:'vazifalar', em:'📝', label:'Vazifalar'},
+  {id:'portfolio', em:'📂', label:'Portfolio'},
+  {id:'progress', em:'📊', label:'Progress'},
+  {id:'testlar', em:'🧪', label:'Testlar'},
+  {id:'lugat', em:'📚', label:"Lug'at"},
+  {id:'ai-tools', em:'🛠', label:'AI Tools'},
+  {id:'reyting', em:'🏆', label:'Reyting'},
+  {id:'sozlamalar', em:'⚙️', label:'Sozlamalar'},
+];
+const TITLES = {
+  dashboard:['Dashboard',"Bugungi progressingiz"],
+  akademiya:['Akademiya',"Barcha kurslar shu yerda"],
+  'ai-mentor':['AI Mentor',"Shaxsiy SMM ustozingiz bilan suhbat"],
+  vazifalar:['Vazifalar',"Amaliyot orqali mustahkamlang"],
+  portfolio:['Portfolio',"Haqiqiy loyihalar ustida ishlang"],
+  progress:['Progress',"O'sishingizni kuzating"],
+  testlar:['Testlar',"Bilimingizni sinab ko'ring"],
+  lugat:["Lug'at","500+ SMM atamalari"],
+  'ai-tools':['AI Tools',"Bir joyda barcha AI vositalar"],
+  reyting:['Reyting',"Eng yaxshi SMM Masterlar"],
+  sozlamalar:['Sozlamalar',"Profilingizni boshqaring"],
+};
+
+const navlistEl = document.getElementById('navlist');
+navlistEl.innerHTML = NAV.map(n=>`<button class="navitem" id="nav-${n.id}" onclick="showView('${n.id}')"><span class="em">${n.em}</span><span>${n.label}</span></button>`).join('');
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-'+id).classList.add('active');
+  document.getElementById('pageTitle').textContent = TITLES[id][0];
+  document.getElementById('pageSub').textContent = TITLES[id][1];
+  if(id==='akademiya') renderAkademiya();
+  if(id==='ai-mentor') renderChat();
+  if(id==='portfolio') renderPortfolio();
+  if(id==='progress') renderProgressView();
+  if(id==='testlar') renderQuiz();
+  if(id==='lugat') renderLugat();
+  if(id==='ai-tools') renderTools();
+  if(id==='reyting') renderRanking();
+  if(id==='sozlamalar') renderSettings();
+  window.scrollTo(0,0);
+}
+
+/* ============ STATE ============ */
+let STATE = {
+  name:'Foydalanuvchi',
+  avatar:'🎯',
+  xp:0, coins:0, streak:3,
+  completedLessons:{}, // key: lessonId -> true
+  quizScore:null,
+  testsTaken:0,
+  homeworkDone:false,
+  portfolio:{}, // key: brand -> text
+  skills:{Nazariya:8, Amaliyot:0, Copywriting:0, Instagram:0, 'Meta Ads':0},
+  chatHistory:[]
+};
+
+async function loadState(){
+  try{
+    const r = await window.storage.get('smm_master_state', false);
+    if(r && r.value){ STATE = Object.assign(STATE, JSON.parse(r.value)); }
+  }catch(e){ /* no saved state yet */ }
+  renderShell();
+}
+async function saveState(){
+  try{ await window.storage.set('smm_master_state', JSON.stringify(STATE), false); }
+  catch(e){ console.error('storage save failed', e); }
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+function addXP(n){
+  STATE.xp += n; STATE.coins += Math.round(n/2);
+  saveState(); renderShell();
+  toast(`✨ +${n} XP qo'lga kiritdingiz!`);
+}
+
+function levelInfo(xp){
+  const levels = ['Boshlovchi','O\'rganuvchi','Amaliyotchi','Mutaxassis','SMM Master'];
+  const per = 200;
+  let idx = Math.min(Math.floor(xp/per), levels.length-1);
+  const cur = xp - idx*per;
+  const pct = Math.round((cur/per)*100);
+  return {name:levels[idx], pct: idx===levels.length-1?100:pct, cur, per};
+}
+
+function ringSVG(pct, size=54, stroke=6, color1='var(--violet)', color2='var(--coral)'){
+  const r = (size-stroke)/2, c = 2*Math.PI*r;
+  const off = c - (pct/100)*c;
+  const gid = 'g'+Math.random().toString(36).slice(2,8);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${color1}"/><stop offset="100%" stop-color="${color2}"/>
+    </linearGradient></defs>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#e3e5f3" stroke-width="${stroke}"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="url(#${gid})" stroke-width="${stroke}"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})"/>
+  </svg>`;
+}
+
+function renderShell(){
+  document.getElementById('xpTop').textContent = STATE.xp;
+  document.getElementById('coinTop').textContent = STATE.coins;
+  document.getElementById('avatarTop').textContent = STATE.avatar;
+  document.getElementById('streakN').textContent = STATE.streak;
+  document.getElementById('heroGreet').textContent = `Xush kelibsiz, ${STATE.name}!`;
+
+  const li = levelInfo(STATE.xp);
+  document.getElementById('levelRing').innerHTML = ringSVG(li.pct,58,7)+`<div class="center" style="font-size:11px;">${li.pct}%</div>`;
+  document.getElementById('levelName').textContent = li.name;
+  document.getElementById('levelSub').textContent = `${li.cur} / ${li.per} XP keyingi darajagacha`;
+
+  const doneCount = Object.keys(STATE.completedLessons).length;
+  document.getElementById('lessonsDoneN').textContent = doneCount;
+
+  const rp = rankPosition();
+  document.getElementById('rankPos').textContent = '#'+rp;
+
+  const sb = document.getElementById('skillbars');
+  if(sb) sb.innerHTML = Object.entries(STATE.skills).map(([k,v])=>`
+    <div class="skillbar"><div class="lab">${k}</div><div class="barline"><i style="width:${v}%"></i></div><div class="pct">${v}%</div></div>
+  `).join('');
+}
+
+function rankPosition(){
+  const combined = LEADERBOARD.map(p=>p.xp).concat([STATE.xp]).sort((a,b)=>b-a);
+  return combined.indexOf(STATE.xp)+1;
+}
+
+/* ============ AKADEMIYA DATA ============ */
+const MODULES = [
+  {n:'01', title:'SMM Foundation', lessons:30, active:true},
+  {n:'02', title:'Platformalar', lessons:18, active:false},
+  {n:'03', title:'Kontent Strategiyasi', lessons:16, active:false},
+  {n:'04', title:'Copywriting', lessons:14, active:false},
+  {n:'05', title:'Dizayn', lessons:12, active:false},
+  {n:'06', title:'Video Content', lessons:14, active:false},
+  {n:'07', title:'Meta Ads', lessons:20, active:false},
+  {n:'08', title:'Analytics', lessons:12, active:false},
+  {n:'09', title:"Mijoz bilan ishlash", lessons:10, active:false},
+  {n:'10', title:'Portfolio', lessons:8, active:false},
+];
+
+const M1_LESSONS = [
+  'SMM nima?','Marketing nima?','Raqamli marketing','Marketing voronkasi','Mijozlar safari',
+  'Xaridor personasi','Maqsadli auditoriya','Brend',"Brend pozitsiyasini aniqlash",'USP',
+  'KPI','Investitsiya daromadi (ROI)','CTR','CPM','CPC','CPA','CAC','LTV','Ishtirok (Engagement)',
+  'Yetib borish (Reach)','Taassurotlar (Impressions)','Konversiya',"Qo'rg'oshin (Lead)",'CTA',
+  'AIDA','PAS','4U formulasi','FAB','Marketing psixologiyasi','Yakuniy imtiyoz'
+];
+
+// Detailed content only authored for lesson 1 as a full template sample; others use generated structure.
+function lessonMeta(i){
+  const title = M1_LESSONS[i];
+  return {id:'m1-l'+(i+1), index:i+1, title};
+}
+
+let currentLesson = null;
+
+function renderAkademiya(){
+  const root = document.getElementById('akademiyaRoot');
+  root.innerHTML = `
+    <div class="grid g3" id="moduleGrid"></div>
+  `;
+  const mg = document.getElementById('moduleGrid');
+  mg.innerHTML = MODULES.map(m=>{
+    const doneInMod = m.n==='01' ? Object.keys(STATE.completedLessons).length : 0;
+    return `<div class="moduletile ${m.active?'':'locked'}" onclick="${m.active? `openModule('${m.n}')`:''}">
+      <div class="num">MODUL ${m.n}</div>
+      <h3>${m.title}</h3>
+      <div class="cnt">${m.active? doneInMod+' / '+m.lessons+' dars tugallandi' : (m.lessons+' dars · 🔒 keyinroq ochiladi')}</div>
+    </div>`;
+  }).join('');
+}
+
+function openModule(n){
+  const root = document.getElementById('akademiyaRoot');
+  root.innerHTML = `
+    <button class="backlink" onclick="renderAkademiya()">← Modullarga qaytish</button>
+    <div class="eyebrow">MODUL ${n}</div>
+    <h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:18px;">SMM Jamg'armasi</h2>
+    <div id="lessonList"></div>
+  `;
+  const ll = document.getElementById('lessonList');
+  ll.innerHTML = M1_LESSONS.map((t,i)=>{
+    const meta = lessonMeta(i);
+    const done = !!STATE.completedLessons[meta.id];
+    return `<div class="lesson-row ${done?'done':''}" onclick="openLesson(${i})">
+      <div class="lnum">${done?'✓':(i+1)}</div>
+      <div class="lt">${t}</div>
+      ${done?'<span class="tag mint">Tugallandi</span>':''}
+      <span class="chev">→</span>
+    </div>`;
+  }).join('');
+}
+
+function openLesson(i){
+  const meta = lessonMeta(i);
+  currentLesson = meta;
+  const root = document.getElementById('akademiyaRoot');
+  const isFirst = i===0;
+  root.innerHTML = `
+    <button class="backlink" onclick="openModule('01')">← Darslarga qaytish</button>
+    <div class="lesson-hero">
+      <div class="k">1-modul · ${meta.index}-dars</div>
+      <h2>${meta.title}</h2>
+    </div>
+    <div class="card">
+      <div class="lstep">
+        <h4><span class="num">1</span> Nazariya</h4>
+        <div class="body" id="lstep-theory">${lessonTheory(i)}</div>
+      </div>
+      <div class="lstep">
+        <h4><span class="num">2</span> Real misollar</h4>
+        <div class="body">${lessonExample(i)}</div>
+      </div>
+      <div class="lstep">
+        <h4><span class="num">3</span> AI tushuntirishi</h4>
+        <div class="body">Tushunmadingizmi? AI ustozdan boshqacha misolda qayta tushuntirishni so'rang.</div>
+        <button class="btn sm accent" onclick="explainAI(${i})">🤖 Yana tushuntiring</button>
+        <div id="aiExplainBox"></div>
+      </div>
+      <div class="lstep">
+        <h4><span class="num">4</span> Mini test</h4>
+        <div id="miniQuizBox">${miniQuizHTML(i)}</div>
+      </div>
+      <div class="lstep">
+        <h4><span class="num">5</span> Uyga vazifa</h4>
+        <div class="body">${lessonHomework(i)}</div>
+      </div>
+      <div class="lstep" style="border-bottom:none;">
+        <button class="btn accent" onclick="completeLesson('${meta.id}')" ${STATE.completedLessons[meta.id]?'disabled':''}>
+          ${STATE.completedLessons[meta.id]?'✓ Dars tugallangan':"Darsni tugatish (+25 XP)"}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function lessonTheory(i){
+  if(i===0){
+    return `<p><b>SMM (Social Media Marketing)</b> — ijtimoiy tarmoqlar orqali brend, mahsulot yoki xizmatni targ'ib qilish, auditoriya bilan aloqa o'rnatish va sotuvlarni oshirish strategiyasidir.</p>
+    <p>SMM shunchaki "chiroyli post joylash" emas — bu <b>tizimli strategiya</b>: kim uchun, nima uchun, qanday kontent, qaysi platformada va qanday natija kutilishini aniqlab beruvchi jarayon.</p>
+    <p>Zamonaviy SMM mutaxassisi bir vaqtning o'zida strateg, kontent yaratuvchi, tahlilchi va psixolog rolini o'ynaydi.</p>`;
+  }
+  return `<p><b>${M1_LESSONS[i]}</b> — SMM sohasidagi asosiy tushunchalardan biri. Bu darsda ushbu atamaning ma'nosi, u qanday hisoblanishi yoki qo'llanilishi, va real amaliyotda qanday ahamiyatga ega ekanligini o'rganasiz.</p>
+  <p>AI ustoz bilan suhbatlashib, bu tushunchani o'zingiz tanlagan sohaga (masalan, kiyim do'koni, kafe yoki online kurs) moslab misollar so'rashingiz mumkin.</p>`;
+}
+function lessonExample(i){
+  if(i===0){
+    return `<div class="examplebox">📌 <b>Misol:</b> Mahalliy kofexona Instagram’da har kuni "kunning kofesi" haqida qisqa video (Reels) joylaydi, hikoyalarda mijozlar sharhlarini ulashadi va har hafta lotereya o'tkazadi. Bu — SMM strategiyasining amaliy ko'rinishi: kontent + ishtirok + doimiylik.</div>`;
+  }
+  return `<div class="examplebox">📌 <b>Misol:</b> Real biznes holatida "${M1_LESSONS[i]}" tushunchasi qanday qo'llanilishini AI Mentor bo'limida o'zingiz tanlagan soha bo'yicha so'rab ko'ring — masalan: "Kiyim do'koni uchun ${M1_LESSONS[i]} misolini bering".</div>`;
+}
+function lessonHomework(i){
+  if(i===0){
+    return `Instagramdagi <b>5 ta brendni</b> toping. Ularning <b>bio, avatar, eng muhim voqealar, post, g'altak va CTA</b> elementlarini tahlil qiling. Xulosangizni <b>Vazifalar</b> bo'limiga yozing — AI tekshiradi.`;
+  }
+  return `"${M1_LESSONS[i]}" mavzusi bo'yicha o'zingiz tanlagan bitta real brendni tahlil qiling va xulosangizni <b>Vazifalar</b> bo'limiga yozing.`;
+}
+function miniQuizHTML(i){
+  return `<button class="btn sm ghost" onclick="alert('Mini testlar to\\'liq ro\\'yxati Testlar bo\\'limida joylashgan.')">Mini testni boshlash</button>`;
+}
+
+function completeLesson(id){
+  STATE.completedLessons[id]=true;
+  STATE.skills.Nazariya = Math.min(100, STATE.skills.Nazariya+3);
+  saveState();
+  addXP(25);
+  openModule('01');
+}
+
+async function explainAI(i){
+  const box = document.getElementById('aiExplainBox');
+  box.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="typing"><i></i><i></i><i></i></div></div></div>`;
+  const topic = M1_LESSONS[i];
+  const sys = "Siz SMM MASTER AI ilovasidagi mehribon, aniq va amaliy misollar keltiradigan SMM ustozsiz. O'zbek tilida, sodda va qisqa (max 120 so'z) javob bering. Har doim yangi, boshqacha real hayotiy misol bilan tushuntiring.";
+  const userMsg = `"${topic}" tushunchasini menga boshqa, yangi bir misol orqali qayta tushuntiring.`;
+  const res = await callClaude(sys, [{role:'user', content:userMsg}]);
+  box.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="bubble">${escapeHtml(res)}</div></div></div>`;
+}
+
+/* ============ AI MENTOR CHAT ============ */
+function renderChat(){
+  const scroll = document.getElementById('chatScroll');
+  if(STATE.chatHistory.length===0){
+    scroll.innerHTML = `<div class="msg ai"><b>👨‍🏫 AI Ustoz:</b>\nAssalomu alaykum, ${STATE.name}! Men sizning shaxsiy SMM ustozingizman. Menga istalgan mavzuni so'rashingiz mumkin — masalan: "CPA ni yana tushuntiring" yoki "Reels uchun hook qanday yoziladi?"</div>`;
+  } else {
+    scroll.innerHTML = STATE.chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'ai'}">${escapeHtml(m.content)}</div>`).join('');
+    scroll.scrollTop = scroll.scrollHeight;
+  }
+}
+
+async function sendMentorMsg(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value='';
+  STATE.chatHistory.push({role:'user', content:text});
+  renderChat();
+  const scroll = document.getElementById('chatScroll');
+  scroll.innerHTML += `<div class="typing"><i></i><i></i><i></i></div>`;
+  scroll.scrollTop = scroll.scrollHeight;
+
+  const sys = "Siz SMM MASTER AI ilovasidagi shaxsiy AI ustozsiz. Rollaringiz: shaxsiy ustoz, uyga vazifa beruvchi, tekshiruvchi, progress kuzatuvchisi, kontent strategiyasi va dizayn maslahatchisi, Reels eksperti, tahlilchi, freelance murabbiyi. O'zbek tilida, iliq, aniq, amaliy va qisqa (max 150 so'z) javob bering. Kerak bo'lsa misollar, ro'yxatlar yoki bosqichma-bosqich tushuntirish bilan javob bering.";
+  const history = STATE.chatHistory.slice(-10).map(m=>({role:m.role, content:m.content}));
+  const res = await callClaude(sys, history);
+  STATE.chatHistory.push({role:'assistant', content:res});
+  saveState();
+  renderChat();
+  addXPsilent(5);
+}
+function addXPsilent(n){ STATE.xp+=n; STATE.coins+=Math.round(n/2); saveState(); renderShell(); }
+
+/* ============ VAZIFALAR ============ */
+async function submitHomework(){
+  const val = document.getElementById('hwInput').value.trim();
+  const resBox = document.getElementById('hwResult');
+  if(!val){ toast('Iltimos, avval vazifani yozing'); return; }
+  const btn = document.getElementById('hwBtn');
+  btn.disabled = true; btn.textContent='Tekshirilmoqda...';
+  resBox.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="typing"><i></i><i></i><i></i></div></div></div>`;
+  const sys = "Siz SMM MASTER AI ilovasining uy vazifasini tekshiruvchi AI ustozsiz. Talaba Instagram brendlarini (bio, avatar, eng muhim voqealar, post, g'altak, CTA) tahlil qilgan. O'zbek tilida, qisqa (max 130 so'z) konstruktiv fikr bering: nima yaxshi bajarilgan, nimani chuqurroq tahlil qilish kerak, va 1 ta amaliy maslahat bering. Hurmatli va rag'batlantiruvchi ohangda yozing.";
+  const res = await callClaude(sys, [{role:'user', content:'Mening vazifam:\n'+val}]);
+  resBox.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="bubble">${escapeHtml(res)}</div></div></div>`;
+  btn.disabled = false; btn.textContent = '🤖 AI tekshiruvi';
+  if(!STATE.homeworkDone){
+    STATE.homeworkDone = true;
+    STATE.skills.Amaliyot = Math.min(100, STATE.skills.Amaliyot+15);
+    saveState();
+    addXP(40);
+  }
+}
+
+/* ============ PORTFOLIO ============ */
+const PORT_BRANDS = [
+  {key:'samsung', name:'Samsung', em:'📱', brief:"Elektronika giganti uchun to'liq SMM strategiyasi yozing: maqsadli auditoriya, kontent ustunlari, platformalar va 1 oylik reja."},
+  {key:'nike', name:'Nike', em:'👟', brief:"Sport kiyim brendi uchun SMM strategiyasi: brend ovozi, Reels g'oyalari va CTA yondashuvi."},
+  {key:'uzum', name:'Uzum', em:'🛍️', brief:"Onlayn savdo platformasi uchun SMM strategiyasi: konversiyaga yo'naltirilgan kontent va aksiyalar rejasi."},
+  {key:'korzinka', name:'Korzinka', em:'🛒', brief:"Chakana savdo tarmog'i uchun SMM strategiyasi: mahalliy auditoriya, kunlik kontent va ishtirokni oshirish."},
+  {key:'local', name:'Mahalliy biznes', em:'🏪', brief:"O'zingiz tanlagan mahalliy biznes uchun to'liq SMM strategiyasi yozing (nol byudjetdan boshlab)."},
+];
+function renderPortfolio(){
+  const grid = document.getElementById('portfolioGrid');
+  grid.innerHTML = PORT_BRANDS.map(b=>{
+    const done = !!STATE.portfolio[b.key];
+    return `<div class="card" style="cursor:pointer;" onclick="openPortfolioEditor('${b.key}')">
+      <div style="font-size:24px;">${b.em}</div>
+      <h3 style="margin-top:8px;">${b.name}</h3>
+      <div class="desc" style="margin-top:6px;">${b.brief}</div>
+      <div style="margin-top:12px;">${done?'<span class="tag mint">Strategiya yozilgan</span>':'<span class="tag">Boshlanmagan</span>'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('portfolioEditor').style.display='none';
+}
+function openPortfolioEditor(key){
+  const brand = PORT_BRANDS.find(b=>b.key===key);
+  const ed = document.getElementById('portfolioEditor');
+  ed.style.display='block';
+  ed.innerHTML = `
+    <div class="eyebrow">PORTFOLIO LOYIHASI</div>
+    <h3>${brand.em} ${brand.name} uchun SMM strategiyasi</h3>
+    <p class="desc" style="margin:8px 0 14px;">${brand.brief}</p>
+    <textarea class="field" id="portInput" style="min-height:160px;" placeholder="Strategiyangizni shu yerga yozing...">${STATE.portfolio[key]||''}</textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;">
+      <button class="btn accent" onclick="savePortfolio('${key}')">Saqlash</button>
+      <button class="btn ghost" onclick="reviewPortfolio('${key}')">🤖 AI baholashi</button>
+    </div>
+    <div id="portReview"></div>
+  `;
+}
+function savePortfolio(key){
+  const val = document.getElementById('portInput').value.trim();
+  STATE.portfolio[key] = val;
+  saveState();
+  toast('Strategiya saqlandi');
+  renderPortfolio();
+}
+async function reviewPortfolio(key){
+  const val = document.getElementById('portInput').value.trim();
+  if(!val){ toast('Avval strategiyani yozing'); return; }
+  const box = document.getElementById('portReview');
+  box.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="typing"><i></i><i></i><i></i></div></div></div>`;
+  const brand = PORT_BRANDS.find(b=>b.key===key);
+  const sys = "Siz tajribali SMM freelance murabbiyisiz. Talabaning portfolio loyihasini (SMM strategiyasi) professional standartlar asosida baholang. O'zbek tilida, qisqa (max 150 so'z): 3 ta kuchli tomon va 2 ta yaxshilash tavsiyasini ro'yxat qilib bering.";
+  const res = await callClaude(sys, [{role:'user', content:`Brend: ${brand.name}\nStrategiya:\n${val}`}]);
+  box.innerHTML = `<div class="ai-inline"><div class="row"><span class="em">🤖</span><div class="bubble">${escapeHtml(res)}</div></div></div>`;
+  if(!STATE.portfolio['_reviewed_'+key]){
+    STATE.portfolio['_reviewed_'+key]=true;
+    saveState();
+    addXP(60);
+  }
+}
+
+/* ============ PROGRESS VIEW ============ */
+function renderProgressView(){
+  const pb = document.getElementById('progressBars2');
+  pb.innerHTML = Object.entries(STATE.skills).map(([k,v])=>`
+    <div class="skillbar"><div class="lab">${k}</div><div class="barline"><i style="width:${v}%"></i></div><div class="pct">${v}%</div></div>
+  `).join('');
+  document.getElementById('statXP').textContent = STATE.xp;
+  document.getElementById('statCoin').textContent = STATE.coins;
+  document.getElementById('statLessons').textContent = Object.keys(STATE.completedLessons).length+'/30';
+  document.getElementById('statTests').textContent = STATE.testsTaken;
+}
+
+/* ============ TESTLAR (quiz) ============ */
+const QUIZ = [
+  {q:'SMM nimani anglatadi?', opts:['Social Media Marketing','Sales Management Method','System Media Model','Smart Media Metric'], correct:0},
+  {q:'CTR nimani ifodalaydi?', opts:['Konversiya darajasi','Bosish darajasi (Click-Through Rate)','Xarid narxi','Ijtimoiy reyting'], correct:1},
+  {q:'"Reach" (yetib borish) nimani bildiradi?', opts:['Kontentni ko\'rgan noyob odamlar soni','Umumiy ko\'rishlar soni','Bosishlar soni','Izohlar soni'], correct:0},
+  {q:'AIDA formulasidagi birinchi bosqich nima?', opts:['Attention (Diqqat)','Action (Harakat)','Interest (Qiziqish)','Desire (Istak)'], correct:0},
+  {q:'USP nimani anglatadi?', opts:['Universal Sale Plan','Unique Selling Proposition','User Service Point','Unified Social Post'], correct:1},
+];
+function renderQuiz(){
+  const root = document.getElementById('quizRoot');
+  root.innerHTML = QUIZ.map((q,i)=>`
+    <div style="margin-bottom:22px;">
+      <div style="font-weight:600;font-size:14px;margin-bottom:10px;">${i+1}. ${q.q}</div>
+      <div id="qopts-${i}">
+        ${q.opts.map((o,j)=>`<button class="quizopt" id="qopt-${i}-${j}" onclick="answerQuiz(${i},${j})">${o}</button>`).join('')}
+      </div>
+    </div>
+  `).join('') + `<button class="btn accent" onclick="finishQuiz()">Natijani ko'rish</button><div id="quizResult"></div>`;
+  window._quizAnswers = {};
+}
+function answerQuiz(i,j){
+  const q = QUIZ[i];
+  for(let k=0;k<q.opts.length;k++){
+    document.getElementById(`qopt-${i}-${k}`).classList.remove('correct','wrong');
+  }
+  document.getElementById(`qopt-${i}-${j}`).classList.add(j===q.correct?'correct':'wrong');
+  if(j!==q.correct) document.getElementById(`qopt-${i}-${q.correct}`).classList.add('correct');
+  window._quizAnswers[i]=j;
+}
+function finishQuiz(){
+  const total = QUIZ.length;
+  let correct=0;
+  for(let i=0;i<total;i++){ if(window._quizAnswers[i]===QUIZ[i].correct) correct++; }
+  const pct = Math.round(correct/total*100);
+  document.getElementById('quizResult').innerHTML = `<div class="ai-inline" style="margin-top:16px;"><div class="row"><span class="em">🎯</span><div class="bubble">Natija: <b>${correct}/${total}</b> (${pct}%). ${pct>=80?"Ajoyib! Siz mavzuni yaxshi o'zlashtirgansiz.":"Yaxshi urinish — takrorlash uchun darslarga qayting."}</div></div></div>`;
+  STATE.testsTaken += 1;
+  STATE.skills.Nazariya = Math.min(100, Math.round((STATE.skills.Nazariya+pct)/2));
+  saveState();
+  addXP(15+correct*5);
+}
+
+/* ============ LUG'AT ============ */
+const TERMS = [
+  ['CPA','Cost Per Action — bitta maqsadli harakat (xarid, ro\'yxatdan o\'tish) uchun to\'lanadigan narx.'],
+  ['CTR','Click-Through Rate — reklamani ko\'rganlarning necha foizi unga bosganini ko\'rsatadi.'],
+  ['CPC','Cost Per Click — bitta bosish uchun to\'lanadigan narx.'],
+  ['CPM','Cost Per Mille — 1000 ta ko\'rsatish uchun to\'lanadigan narx.'],
+  ['CAC','Customer Acquisition Cost — bitta yangi mijozni jalb qilish narxi.'],
+  ['LTV','Lifetime Value — mijozning butun hamkorlik davomida keltiradigan umumiy daromadi.'],
+  ['KPI','Key Performance Indicator — natijadorlikni o\'lchovchi asosiy ko\'rsatkich.'],
+  ['ROI','Return on Investment — investitsiyadan olingan daromad foizi.'],
+  ['Reach','Yetib borish — kontentni ko\'rgan noyob (takrorlanmas) odamlar soni.'],
+  ['Frequency','Chastota — bitta foydalanuvchi kontentni o\'rtacha necha marta ko\'rgani.'],
+  ['Engagement','Ishtirok — layk, izoh, ulashish kabi foydalanuvchi harakatlari yig\'indisi.'],
+  ['Impression','Taassurot — kontentning umumiy ko\'rsatilishlar soni (takrorlanishi mumkin).'],
+  ['Conversion','Konversiya — foydalanuvchining maqsadli harakatni bajarishi (xarid, ariza va h.k.).'],
+  ['Lead',"Qo'rg'oshin (Lead) — potensial mijoz haqida ma'lumot qoldirgan foydalanuvchi."],
+  ['CTA','Call To Action — foydalanuvchini aniq harakatga undovchi chaqiriq (masalan: "Hozir xarid qiling").'],
+  ['Pixel','Piksel — veb-saytdagi foydalanuvchi harakatlarini kuzatuvchi kichik kod bo\'lagi.'],
+  ['Retargeting',"Qayta nishonga olish — avval sayt/sahifa bilan aloqa qilgan foydalanuvchilarga qayta reklama ko'rsatish."],
+  ['Remarketing',"Retargeting bilan bir xil ma'noda ishlatiladi — sodiq bo'lmagan mijozlarni qayta jalb qilish."],
+  ['Lookalike Audience',"O'xshash auditoriya — mavjud mijozlaringizga o'xshash yangi foydalanuvchilar guruhi."],
+  ['USP','Unique Selling Proposition — brendni raqobatchilardan ajratib turuvchi noyob taklif.'],
+  ['Persona',"Xaridor personasi — maqsadli mijozning umumlashtirilgan, tafsilotli obrazi."],
+  ['Marketing Funnel',"Marketing voronkasi — mijozning tanishuvdan xariddgacha bo'lgan bosqichlar yo'li."],
+  ['AIDA','Attention-Interest-Desire-Action — klassik reklama xabari formulasi.'],
+  ['PAS','Problem-Agitate-Solution — muammoni ko\'tarib, kuchaytirib, keyin yechim taklif qiluvchi copywriting formulasi.'],
+  ['4U','Useful-Urgent-Unique-Ultra specific — sarlavha yozish formulasi.'],
+  ['FAB','Feature-Advantage-Benefit — mahsulot xususiyatini foydaga aylantiruvchi formula.'],
+  ['Brand Voice',"Brend ovozi — brendning yozma va og'zaki muloqotdagi o'ziga xos uslubi."],
+  ['Content Pillar',"Kontent ustuni — brend kontentining asosiy mavzu yo'nalishlari."],
+  ['Organic Reach',"Organik yetib borish — pullik reklamasiz, tabiiy yo'l bilan erishilgan auditoriya."],
+  ['Boost',"Post yoki reels'ni pullik tarzda kengroq auditoriyaga ko'rsatish."],
+  ['A/B Test',"Ikki xil variantni solishtirib, qaysi biri samaraliroq ekanini aniqlash usuli."],
+  ['Influencer',"Ijtimoiy tarmoqda katta va ishonchli auditoriyaga ega shaxs."],
+  ['UGC','User Generated Content — foydalanuvchilar tomonidan yaratilgan kontent.'],
+  ['Churn Rate',"Mijozlarning brenddan voz kechish darajasi."],
+  ['Algoritm',"Platformaning qaysi kontentni kimga ko'rsatishini belgilovchi tizim."],
+];
+function renderLugat(){
+  const q = (document.getElementById('lugatSearch')?.value||'').toLowerCase();
+  const grid = document.getElementById('lugatGrid');
+  const filtered = TERMS.filter(([t,d])=>t.toLowerCase().includes(q)||d.toLowerCase().includes(q));
+  grid.innerHTML = filtered.map(([t,d])=>`<div class="termcard"><b>${t}</b><p>${d}</p></div>`).join('') || '<div class="desc">Hech narsa topilmadi.</div>';
+}
+
+/* ============ AI TOOLS ============ */
+const TOOLS = [
+  {key:'caption', em:'✍️', name:'Instagram Caption', desc:'Post uchun sarlavha matni'},
+  {key:'hashtag', em:'#️⃣', name:'Hashtag Generator', desc:'Mos hashteglar to\'plami'},
+  {key:'bio', em:'👤', name:'Bio Generator', desc:'Profil uchun bio matni'},
+  {key:'reelscript', em:'🎬', name:'Reels Script', desc:'Qisqa video ssenariysi'},
+  {key:'calendar', em:'📅', name:'Content Calendar', desc:'30 kunlik kontent reja'},
+  {key:'ideas', em:'💡', name:'Content Ideas', desc:'Yangi kontent g\'oyalari'},
+  {key:'cta', em:'📣', name:'CTA Generator', desc:'Harakatga chaqiruv matnlari'},
+  {key:'headline', em:'🧠', name:'Headline Generator', desc:'4U asosidagi sarlavhalar'},
+  {key:'hook', em:'🪝', name:'Hook Generator', desc:'Reels/video uchun ilgak'},
+  {key:'competitor', em:'🔍', name:'Competitor Analyzer', desc:'Raqobatchi tahlili'},
+  {key:'audit', em:'🩺', name:'Audit', desc:'Profil auditi'},
+  {key:'strategy', em:'🗺️', name:'Strategy Builder', desc:'To\'liq SMM strategiyasi'},
+  {key:'voice', em:'🎙️', name:'Brand Voice Generator', desc:'Brend ovozini shakllantirish'},
+  {key:'tone', em:'🎚️', name:'Tone of Voice', desc:'Muloqot uslubini aniqlash'},
+  {key:'pillars', em:'🏛️', name:'Content Pillars', desc:'Kontent ustunlarini aniqlash'},
+  {key:'persona', em:'🧍', name:'Persona Builder', desc:'Xaridor personasini yaratish'},
+  {key:'audience', em:'🎯', name:'Target Audience Builder', desc:'Maqsadli auditoriya profili'},
+];
+const TOOL_PROMPTS = {
+  caption:'Berilgan mahsulot/auditoriya/platforma/maqsad asosida 5 ta jozibali Instagram post caption yozing (har biri qisqa, emojili, CTA bilan).',
+  hashtag:"Berilgan ma'lumotlar asosida 20 ta mos hashtag to'plamini (aralash: keng, o'rta, tor) tayyorlang.",
+  bio:'Berilgan ma\'lumotlar asosida 3 xil variant Instagram bio matni yozing (har biri 150 belgidan kam).',
+  reelscript:"Berilgan ma'lumotlar asosida 30-45 soniyalik Reels uchun to'liq ssenariy yozing: hook, asosiy qism, CTA (sahna-sahna).",
+  calendar:"Berilgan ma'lumotlar asosida 30 kunlik qisqa kontent kalendarini tuzing (har hafta uchun 3-4 ta mavzu, jadval ko'rinishida).",
+  ideas:"Berilgan ma'lumotlar asosida 10 ta original kontent g'oyasini ro'yxat qilib bering.",
+  cta:"Berilgan ma'lumotlar asosida 8 ta kuchli CTA (harakatga chaqiruv) matnini yozing.",
+  headline:"Berilgan ma'lumotlar asosida 4U formulasi (Useful, Urgent, Unique, Ultra-specific) bo'yicha 6 ta sarlavha yozing.",
+  hook:"Berilgan ma'lumotlar asosida Reels/video uchun birinchi 3 soniyada diqqatni tortadigan 6 ta hook (ilgak) jumla yozing.",
+  competitor:"Berilgan sohadagi 3 ta taxminiy raqobatchi turi va ularning SMM kuchli/zaif tomonlari haqida qisqa tahlil bering.",
+  audit:"Berilgan ma'lumotlar asosida Instagram profilini qanday audit qilish kerakligi bo'yicha bosqichma-bosqich (bio, kontent, ishtirok, CTA) tekshiruv ro'yxati bering.",
+  strategy:"Berilgan ma'lumotlar asosida to'liq (auditoriya, kontent ustunlari, platforma, formatlar, CTA) qisqa SMM strategiyasini tuzing.",
+  voice:"Berilgan ma'lumotlar asosida brend uchun 3 ta so'z bilan brend ovozini tavsiflab, 3 ta namuna jumla yozing.",
+  tone:"Berilgan ma'lumotlar asosida muloqot uslubi (rasmiy/norasmiy, jiddiy/hazil) bo'yicha tavsiya bering va 2 ta namuna post ochilishi yozing.",
+  pillars:"Berilgan ma'lumotlar asosida 4-5 ta kontent ustuni (mavzu yo'nalishi) va har biriga 2 tadan misol post g'oyasi bering.",
+  persona:"Berilgan ma'lumotlar asosida batafsil xaridor personasini yarating: ism, yosh, kasb, muammolari, SMM orqali qanday yechim topishi.",
+  audience:"Berilgan ma'lumotlar asosida maqsadli auditoriya profilini tuzing: demografiya, qiziqishlar, platformalar, xarid xatti-harakati.",
+};
+function renderTools(){
+  const grid = document.getElementById('toolsGrid');
+  grid.innerHTML = TOOLS.map(t=>`
+    <div class="toolcard" onclick="openTool('${t.key}')">
+      <div class="ic">${t.em}</div>
+      <h4>${t.name}</h4>
+      <div class="desc">${t.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('toolPanel').innerHTML='';
+}
+function openTool(key){
+  const tool = TOOLS.find(t=>t.key===key);
+  const panel = document.getElementById('toolPanel');
+  panel.innerHTML = `
+    <div class="card">
+      <div class="eyebrow">AI VOSITA</div>
+      <h3>${tool.em} ${tool.name}</h3>
+      <div class="formgrid" style="margin-top:14px;">
+        <div><label class="flabel">Mahsulot / Xizmat</label><input class="field" id="tf-product" placeholder="Masalan: Sport kiyimi"></div>
+        <div><label class="flabel">Auditoriya</label><input class="field" id="tf-audience" placeholder="Masalan: 18-25 yosh"></div>
+        <div><label class="flabel">Platforma</label><input class="field" id="tf-platform" placeholder="Masalan: Instagram"></div>
+        <div><label class="flabel">Maqsad</label><input class="field" id="tf-goal" placeholder="Masalan: Sotuv"></div>
+      </div>
+      <button class="btn accent" style="margin-top:6px;" onclick="runTool('${key}')">✨ Yaratish</button>
+      <div class="output-box" id="toolOutput" style="display:none;"></div>
+    </div>
+  `;
+}
+async function runTool(key){
+  const product = document.getElementById('tf-product').value || 'Mahsulot';
+  const audience = document.getElementById('tf-audience').value || 'Umumiy auditoriya';
+  const platform = document.getElementById('tf-platform').value || 'Instagram';
+  const goal = document.getElementById('tf-goal').value || 'Sotuv';
+  const out = document.getElementById('toolOutput');
+  out.style.display='block';
+  out.innerHTML = 'AI ishlamoqda...';
+  const sys = `Siz SMM MASTER AI ilovasining AI kontent generatorisiz. Faqat o'zbek tilida, aniq va amaliy natija bering, ortiqcha kirish so'zlarsiz to'g'ridan-to'g'ri natijani yozing. Vazifa: ${TOOL_PROMPTS[key]}`;
+  const userMsg = `Mahsulot: ${product}\nAuditoriya: ${audience}\nPlatforma: ${platform}\nMaqsad: ${goal}`;
+  const res = await callClaude(sys, [{role:'user', content:userMsg}]);
+  out.textContent = res;
+  addXPsilent(8);
+}
+
+/* ============ REYTING ============ */
+const LEADERBOARD = [
+  {name:'Dilnoza A.', xp:2840, em:'👑'},
+  {name:'Jasur K.', xp:2410, em:'🥈'},
+  {name:'Madina R.', xp:2190, em:'🥉'},
+  {name:'Sardor T.', xp:1870, em:'🎯'},
+  {name:'Kamola I.', xp:1520, em:'🎨'},
+  {name:'Aziz N.', xp:1280, em:'📱'},
+  {name:'Zarina B.', xp:990, em:'✨'},
+];
+function renderRanking(){
+  const combined = LEADERBOARD.map(p=>({...p, me:false}));
+  combined.push({name:STATE.name+' (siz)', xp:STATE.xp, em:STATE.avatar, me:true});
+  combined.sort((a,b)=>b.xp-a.xp);
+  const table = document.getElementById('rankTable');
+  table.innerHTML = `<tr><th>#</th><th>Foydalanuvchi</th><th>XP</th></tr>` +
+    combined.map((p,i)=>`<tr class="${p.me?'me':''}"><td><span class="rankn">${i+1}</span></td><td>${p.em} ${p.name}</td><td>${p.xp} XP</td></tr>`).join('');
+}
+
+/* ============ SOZLAMALAR ============ */
+const AVATARS = ['🎯','🚀','🎨','📱','💼','🔥','🌟','🎬'];
+function renderSettings(){
+  document.getElementById('settingsName').value = STATE.name;
+  const picker = document.getElementById('avatarPicker');
+  picker.innerHTML = AVATARS.map(a=>`<button class="avatar-btn" style="background:${a===STATE.avatar?'linear-gradient(135deg,var(--coral),var(--violet))':'var(--paper)'};color:${a===STATE.avatar?'#fff':'#000'};" onclick="pickAvatar('${a}')">${a}</button>`).join('');
+}
+function pickAvatar(a){ STATE.avatar=a; renderSettings(); }
+function saveSettings(){
+  STATE.name = document.getElementById('settingsName').value.trim() || 'Foydalanuvchi';
+  saveState(); renderShell();
+  toast('Profil saqlandi');
+}
+function resetProgress(){
+  if(!confirm("Barcha progress o'chiriladi. Davom etasizmi?")) return;
+  STATE = {name:STATE.name, avatar:STATE.avatar, xp:0, coins:0, streak:0, completedLessons:{}, quizScore:null, testsTaken:0, homeworkDone:false, portfolio:{}, skills:{Nazariya:8,Amaliyot:0,Copywriting:0,Instagram:0,'Meta Ads':0}, chatHistory:[]};
+  saveState(); renderShell();
+  toast('Progress tozalandi');
+}
+
+/* ============ TOOLS: continue-lesson helper ============ */
+function goContinue(){
+  showView('akademiya');
+  openModule('01');
+}
+
+/* ============ CLAUDE API ============ */
+async function callClaude(systemPrompt, messages){
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model:"claude-sonnet-4-6",
+        max_tokens:1000,
+        system: systemPrompt,
+        messages: messages
+      })
+    });
+    const data = await response.json();
+    const text = (data.content||[]).map(b=>b.text||'').join('\n').trim();
+    return text || "Kechirasiz, javob olishda muammo yuz berdi. Qayta urinib ko'ring.";
+  }catch(e){
+    console.error(e);
+    return "Kechirasiz, AI bilan bog'lanishda xatolik yuz berdi. Internet aloqasini tekshirib, qayta urinib ko'ring.";
+  }
+}
+function escapeHtml(s){
+  const d = document.createElement('div'); d.textContent = s||''; return d.innerHTML;
+}
+
+/* ============ INIT ============ */
+loadState().then(()=>{
+  document.getElementById('nav-dashboard').classList.add('active');
+});
+</script>
+</body>
+</html>
